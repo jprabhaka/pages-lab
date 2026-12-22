@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My first Cloudflare Pages site</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { margin-bottom: .25rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    td, th { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; font-family: ui-monospace, monospace; font-size: .9rem; }
+    th { background: #f3f3f3; }
+    .note { color: #555; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Hello from the edge 👋</h1>
+  <p>This page is served by Cloudflare's network, not by a server I manage.</p>
+
+  <h2>Headers your browser just received</h2>
+  <p class="note">These come from the response to this very page. Look for <code>server</code>, <code>cf-ray</code> and <code>cf-cache-status</code>.</p>
+  <table id="headers"><tr><th>Header</th><th>Value</th></tr></table>
+
+  <script>
+    fetch(location.href, { cache: "no-store" }).then(function (res) {
+      var table = document.getElementById("headers");
+      res.headers.forEach(function (value, name) {
+        var row = table.insertRow();
+        row.insertCell().textContent = name;
+        row.insertCell().textContent = value;
+      });
+    });
+  </script>
+</body>
+</html>
